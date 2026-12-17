@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/fixed-point.schema.json",
+  "title": "Fixed-point op",
+  "description": "Integer micro-USD multiply/divide. A float is a violation. Divide requires an explicit rounding mode and an error on zero divisor.",
+  "oneOf": [{ "$ref": "#/$defs/mul" }, { "$ref": "#/$defs/div" }],
+  "$defs": {
+    "micro": {
+      "type": "integer",
+      "x-unit": "micro-usd",
+      "minimum": -9223372036854775808,
+      "maximum": 9223372036854775807
+    },
+    "rounding": {
+      "type": "string",
+      "enum": ["floor", "ceil", "half_even"]
+    },
+    "mul": {
+      "type": "object",
+      "required": ["schema_version", "op", "a", "b"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "v1" },
+        "op": { "const": "mul" },
+        "a": { "$ref": "#/$defs/micro" },
+        "b": { "$ref": "#/$defs/micro" },
+        "x-recomputed-by": { "const": "rust-core" }
+      }
+    },
+    "div": {
+      "type": "object",
+      "required": ["schema_version", "op", "a", "b", "rounding"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "v1" },
+        "op": { "const": "div" },
+        "a": { "$ref": "#/$defs/micro" },
+        "b": { "allOf": [{ "$ref": "#/$defs/micro" }, { "not": { "const": 0 } }] },
+        "rounding": { "$ref": "#/$defs/rounding" },
+        "x-recomputed-by": { "const": "rust-core" }
+      }
+    }
+  }
+}

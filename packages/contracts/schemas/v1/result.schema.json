@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/result.schema.json",
+  "title": "Native result",
+  "description": "Content of an R1 frame. q32 is the Q32.32 quantised probability; ev_u is checked integer arithmetic, not a float.",
+  "type": "object",
+  "required": ["schema_version", "seq", "probability_ppm", "raw", "markov_ppm", "bayes_ppm", "entropy_bits", "q32", "interval_ppm"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "seq": { "type": "integer", "minimum": 0 },
+    "probability_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm", "x-recomputed-by": "mathcore" },
+    "raw": { "type": "number" },
+    "markov_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "bayes_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "entropy_bits": { "type": "number", "minimum": 0, "maximum": 1 },
+    "q32": { "type": "integer", "minimum": 0 },
+    "ev_u": { "type": "integer", "x-unit": "micro-usd" },
+    "interval_ppm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 1000000 } },
+    "scenario_ppm": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": ["integer", "null"] } }
+  }
+}

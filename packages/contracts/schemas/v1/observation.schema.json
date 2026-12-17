@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/observation.schema.json",
+  "title": "Observation",
+  "description": "One pre-resolution observation. States are ordinal 0/1/2 under a versioned feature definition; the engine does not infer them from text or price.",
+  "type": "object",
+  "required": ["schema_version", "event_id", "as_of_s", "resolution_at_s", "step_seconds", "horizon_steps", "history", "prior_ppm", "model_probability_ppm", "estimator"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "event_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "as_of_s": { "type": "integer", "minimum": 0, "x-unit": "unix-s" },
+    "resolution_at_s": { "type": "integer", "minimum": 0, "x-unit": "unix-s" },
+    "step_seconds": { "type": "integer", "minimum": 1 },
+    "horizon_steps": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "enum": [0, 1, 2] }
+    },
+    "prior_ppm": { "$ref": "#/$defs/prob" },
+    "prior_bounds_ppm": { "$ref": "#/$defs/bounds" },
+    "model_probability_ppm": { "$ref": "#/$defs/prob" },
+    "model_bounds_ppm": { "$ref": "#/$defs/bounds" },
+    "evidence": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["id", "group", "observed_at_s", "log_lr"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "group": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "observed_at_s": { "type": "integer", "minimum": 0, "x-unit": "unix-s" },
+          "log_lr": { "type": "number", "minimum": -30, "maximum": 30 },
+          "weight_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+          "log_lr_bounds": { "$ref": "#/$defs/loglr_bounds" }
+        }
+      }
+    },
+    "price_u": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "micro-usd" },
+    "cost_u": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "micro-usd" },
+    "estimator": { "$ref": "estimator.schema.json" },
+    "context_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "prob": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "bounds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/prob" }
+    },
+    "loglr_bounds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": -30, "maximum": 30 }
+    }
+  }
+}

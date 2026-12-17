@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/estimator.schema.json",
+  "title": "Estimator identity",
+  "description": "Who produced the probability. Calibration history is per identity; a new model or prompt must not inherit an old record.",
+  "type": "object",
+  "required": ["schema_version", "estimator_version_id", "model_id", "prompt_hash", "context_pipeline_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "estimator_version_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "model_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "prompt_hash": { "$ref": "#/$defs/sha256" },
+    "context_pipeline_hash": { "$ref": "#/$defs/sha256" },
+    "temperature_ppm": { "type": "integer", "minimum": 0, "maximum": 2000000, "x-unit": "ppm" },
+    "notes": { "type": "string", "maxLength": 2000 }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

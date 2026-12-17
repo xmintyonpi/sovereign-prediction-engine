@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/forecast.schema.json",
+  "title": "Forecast",
+  "description": "A calibrated probability with interval and entropy, bound to the estimator and dataset that produced it.",
+  "type": "object",
+  "required": ["schema_version", "forecast_id", "event_id", "as_of_s", "probability_ppm", "interval_ppm", "entropy_bits", "estimator", "dataset"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "forecast_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "event_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "as_of_s": { "type": "integer", "minimum": 0, "x-unit": "unix-s" },
+    "probability_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "interval_ppm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" }
+    },
+    "entropy_bits": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scenario_count": { "type": "integer", "minimum": 0 },
+    "ev_u": { "type": "integer", "x-unit": "micro-usd", "x-recomputed-by": "rust-core" },
+    "artifact_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "estimator": { "$ref": "estimator.schema.json" },
+    "dataset": { "$ref": "dataset.schema.json" }
+  }
+}

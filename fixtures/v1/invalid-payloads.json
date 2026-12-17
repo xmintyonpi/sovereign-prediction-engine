@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "name": "float money",
+   "schema": "fixed-point.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "op": "mul",
+    "a": 1.5,
+    "b": 500000
+   }
+  },
+  {
+   "name": "div by zero",
+   "schema": "fixed-point.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "op": "div",
+    "a": 1500000,
+    "b": 0,
+    "rounding": "ceil"
+   }
+  },
+  {
+   "name": "div missing rounding",
+   "schema": "fixed-point.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "op": "div",
+    "a": 1500000,
+    "b": 2
+   }
+  },
+  {
+   "name": "bad prompt hash",
+   "schema": "estimator.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "estimator_version_id": "est-1",
+    "model_id": "local/x",
+    "prompt_hash": "nothex",
+    "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  },
+  {
+   "name": "prob over 1e6",
+   "schema": "observation.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "event_id": "e",
+    "as_of_s": 1,
+    "resolution_at_s": 2,
+    "step_seconds": 1,
+    "horizon_steps": 1,
+    "history": [
+     0
+    ],
+    "prior_ppm": 1000001,
+    "model_probability_ppm": 1,
+    "estimator": {
+     "schema_version": "v1",
+     "estimator_version_id": "est-1",
+     "model_id": "local/x",
+     "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   }
+  },
+  {
+   "name": "extra field",
+   "schema": "dataset.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "dataset_version_id": "ds-1",
+    "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "observation_count": 10,
+    "matured_through_s": 1797500000,
+    "surprise": 1
+   }
+  },
+  {
+   "name": "forecast missing dataset",
+   "schema": "forecast.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "forecast_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "event_id": "e",
+    "as_of_s": 1,
+    "probability_ppm": 1,
+    "interval_ppm": [
+     0,
+     2
+    ],
+    "entropy_bits": 0.1,
+    "estimator": {
+     "schema_version": "v1",
+     "estimator_version_id": "est-1",
+     "model_id": "local/x",
+     "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   }
+  },
+  {
+   "name": "intent not PENDING",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "intent",
+    "sequence": 0,
+    "intent_id": "i",
+    "timestamp_ms": 1,
+    "policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "market_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "side": "BUY",
+    "reserved_exposure_u": 1,
+    "decision": "ALLOW",
+    "refusal_reason": null,
+    "execution_status": "FILLED",
+    "detail": null
+   }
+  },
+  {
+   "name": "allow with reason",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "intent",
+    "sequence": 0,
+    "intent_id": "i",
+    "timestamp_ms": 1,
+    "policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "market_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "side": "BUY",
+    "reserved_exposure_u": 1,
+    "decision": "ALLOW",
+    "refusal_reason": "REFUSE_CAP",
+    "execution_status": "PENDING",
+    "detail": null
+   }
+  },
+  {
+   "name": "refuse without reason",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "intent",
+    "sequence": 0,
+    "intent_id": "i",
+    "timestamp_ms": 1,
+    "policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "market_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "side": "BUY",
+    "reserved_exposure_u": 0,
+    "decision": "REFUSE",
+    "refusal_reason": null,
+    "execution_status": "PENDING",
+    "detail": null
+   }
+  },
+  {
+   "name": "status carrying decision",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "status",
+    "sequence": 2,
+    "intent_id": "i-1",
+    "timestamp_ms": 1,
+    "previous_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "entry_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "execution_status": "SENT",
+    "decision": "ALLOW"
+   }
+  }
+ ]
+}

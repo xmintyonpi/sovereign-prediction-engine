@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/execution.schema.json",
+  "title": "Execution record",
+  "description": "Mirrors the live-v1 ledger. One intent row plus linked status rows, keyed by intent_id. Field order is part of the contract; the hash covers every field except entry_hash and execution_status.",
+  "type": "object",
+  "required": [
+    "schema_version", "shape", "sequence", "intent_id", "timestamp_ms",
+    "previous_hash", "entry_hash", "execution_status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "shape": { "type": "string", "enum": ["intent", "status"] },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "intent_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "timestamp_ms": { "type": "integer", "minimum": 0, "x-unit": "unix-ms" },
+    "previous_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "entry_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "x-recomputed-by": "rust-core" },
+
+    "policy_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "market_snapshot_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "side": { "type": "string", "enum": ["BUY", "SELL"] },
+    "reserved_exposure_u": { "type": "integer", "minimum": 0, "x-unit": "micro-usd" },
+    "decision": { "type": "string", "enum": ["ALLOW", "REFUSE", "DEFER"] },
+    "refusal_reason": { "type": ["string", "null"], "maxLength": 100 },
+
+    "execution_status": {
+      "type": "string",
+      "enum": ["PENDING", "SENT", "UNKNOWN", "PARTIAL", "FILLED", "CANCELLED", "REJECTED", "REFUSED", "NEEDS_HUMAN"]
+    },
+    "detail": { "type": ["object", "null"] },
+
+    "estimator_version_id": { "type": "string", "maxLength": 128 },
+    "forecast_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "dataset_version_id": { "type": "string", "maxLength": 128 },
+    "channel": { "type": "string", "enum": ["cli", "cockpit", "telegram", "bot", "api"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "shape": { "const": "intent" } } },
+      "then": {
+        "required": ["policy_hash", "market_snapshot_hash", "side", "reserved_exposure_u", "decision"],
+        "properties": {
+          "execution_status": { "const": "PENDING" },
+          "detail": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "shape": { "const": "status" } } },
+      "then": {
+        "required": ["execution_status"],
+        "properties": {
+          "decision": false,
+          "refusal_reason": false,
+          "reserved_exposure_u": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "decision": { "const": "ALLOW" } } },
+      "then": { "properties": { "refusal_reason": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "decision": { "enum": ["REFUSE", "DEFER"] } } },
+      "then": { "properties": { "refusal_reason": { "type": "string", "minLength": 1 } } }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/job.schema.json",
+  "title": "Native job",
+  "description": "Content of a P1 frame. The wire form is whitespace-separated text; this is the semantic shape.",
+  "type": "object",
+  "required": ["schema_version", "seq", "seed", "state", "horizon", "draws", "prior_ppm", "model_probability_ppm"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "seq": { "type": "integer", "minimum": 0 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "state": { "type": "integer", "enum": [0, 1, 2] },
+    "horizon": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "draws": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "prior_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "prior_bounds_ppm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 1000000 } },
+    "model_probability_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000, "x-unit": "ppm" },
+    "model_bounds_ppm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 1000000 } },
+    "price_u": { "type": "integer", "minimum": -1, "x-unit": "micro-usd" },
+    "cost_u": { "type": "integer", "minimum": 0, "x-unit": "micro-usd" },
+    "evidence": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["weight_ppm", "log_lr"],
+        "additionalProperties": false,
+        "properties": {
+          "weight_ppm": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "log_lr": { "type": "number", "minimum": -30, "maximum": 30 },
+          "lo": { "type": "number", "minimum": -30, "maximum": 30 },
+          "hi": { "type": "number", "minimum": -30, "maximum": 30 }
+        }
+      }
+    }
+  }
+}

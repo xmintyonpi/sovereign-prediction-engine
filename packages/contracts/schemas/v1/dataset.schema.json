@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kyronaextra/sovereign-prediction-engine/schemas/v1/dataset.schema.json",
+  "title": "Dataset identity and version",
+  "description": "Which observations a model was fitted on. Production forecasts require this; a forecast without it is a draft.",
+  "type": "object",
+  "required": ["schema_version", "dataset_version_id", "digest", "observation_count", "matured_through_s"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "v1" },
+    "dataset_version_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "observation_count": { "type": "integer", "minimum": 0 },
+    "matured_through_s": { "type": "integer", "minimum": 0, "x-unit": "unix-s" },
+    "excluded_count": { "type": "integer", "minimum": 0 },
+    "notes": { "type": "string", "maxLength": 2000 }
+  }
+}

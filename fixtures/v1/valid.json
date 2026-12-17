@@ -1,0 +1,207 @@
+{
+ "cases": [
+  {
+   "name": "mul",
+   "schema": "fixed-point.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "op": "mul",
+    "a": 1500000,
+    "b": 500000
+   }
+  },
+  {
+   "name": "div floor negative",
+   "schema": "fixed-point.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "op": "div",
+    "a": -1500000,
+    "b": 500000,
+    "rounding": "floor"
+   }
+  },
+  {
+   "name": "estimator",
+   "schema": "estimator.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "estimator_version_id": "est-1",
+    "model_id": "local/x",
+    "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  },
+  {
+   "name": "dataset",
+   "schema": "dataset.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "dataset_version_id": "ds-1",
+    "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "observation_count": 10,
+    "matured_through_s": 1797500000
+   }
+  },
+  {
+   "name": "observation",
+   "schema": "observation.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "event_id": "e-1",
+    "as_of_s": 1797500000,
+    "resolution_at_s": 1797503600,
+    "step_seconds": 600,
+    "horizon_steps": 6,
+    "history": [
+     1,
+     1,
+     2
+    ],
+    "prior_ppm": 540000,
+    "model_probability_ppm": 610000,
+    "evidence": [
+     {
+      "id": "ev-1",
+      "group": "g1",
+      "observed_at_s": 1797499000,
+      "log_lr": 0.4,
+      "weight_ppm": 500000
+     }
+    ],
+    "price_u": 540000,
+    "estimator": {
+     "schema_version": "v1",
+     "estimator_version_id": "est-1",
+     "model_id": "local/x",
+     "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "context_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  },
+  {
+   "name": "forecast",
+   "schema": "forecast.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "forecast_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "event_id": "e-1",
+    "as_of_s": 1797500000,
+    "probability_ppm": 610000,
+    "interval_ppm": [
+     520000,
+     700000
+    ],
+    "entropy_bits": 0.66,
+    "ev_u": 70000,
+    "estimator": {
+     "schema_version": "v1",
+     "estimator_version_id": "est-1",
+     "model_id": "local/x",
+     "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "context_pipeline_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "dataset": {
+     "schema_version": "v1",
+     "dataset_version_id": "ds-1",
+     "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "observation_count": 10,
+     "matured_through_s": 1797500000
+    }
+   }
+  },
+  {
+   "name": "job",
+   "schema": "job.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "seq": 0,
+    "seed": 7,
+    "state": 1,
+    "horizon": 6,
+    "draws": 0,
+    "prior_ppm": 540000,
+    "model_probability_ppm": 610000
+   }
+  },
+  {
+   "name": "result",
+   "schema": "result.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "seq": 0,
+    "probability_ppm": 610000,
+    "raw": 0.42,
+    "markov_ppm": 580000,
+    "bayes_ppm": 620000,
+    "entropy_bits": 0.66,
+    "q32": 2619930050,
+    "interval_ppm": [
+     520000,
+     700000
+    ]
+   }
+  },
+  {
+   "name": "execution intent",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "intent",
+    "sequence": 0,
+    "intent_id": "i-1",
+    "timestamp_ms": 1797500000000,
+    "policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "market_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "side": "BUY",
+    "reserved_exposure_u": 150000,
+    "decision": "ALLOW",
+    "refusal_reason": null,
+    "execution_status": "PENDING",
+    "detail": null,
+    "channel": "cli"
+   }
+  },
+  {
+   "name": "execution refuse",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "intent",
+    "sequence": 1,
+    "intent_id": "i-2",
+    "timestamp_ms": 1797500001000,
+    "policy_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "market_snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "previous_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "entry_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "side": "SELL",
+    "reserved_exposure_u": 0,
+    "decision": "REFUSE",
+    "refusal_reason": "REFUSE_CONCENTRATION",
+    "execution_status": "PENDING",
+    "detail": null
+   }
+  },
+  {
+   "name": "execution status",
+   "schema": "execution.schema.json",
+   "payload": {
+    "schema_version": "v1",
+    "shape": "status",
+    "sequence": 2,
+    "intent_id": "i-1",
+    "timestamp_ms": 1797500002000,
+    "previous_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "entry_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "execution_status": "FILLED",
+    "detail": {
+     "venue_order_id": "v-9"
+    }
+   }
+  }
+ ]
+}
